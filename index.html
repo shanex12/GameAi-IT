@@ -1,0 +1,1620 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Law Through Games</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&amp;family=Exo+2:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Exo 2', sans-serif;
+    }
+    
+    .cyber-title {
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes pulse-shadow {
+      0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+    }
+    
+    @keyframes buttonPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .animate-slideUp {
+      animation: slideUp 0.6s ease-out forwards;
+    }
+    
+    .animate-fadeIn {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    .animate-buttonPulse {
+      animation: buttonPulse 2s ease-in-out infinite;
+    }
+    
+    .game-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto"><!-- Landing Page -->
+   <div id="landingPage" class="min-h-full flex items-center justify-center p-6 relative" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);">
+    <div class="absolute inset-0 opacity-10">
+     <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+    </div>
+    <div class="max-w-5xl w-full text-center space-y-12 relative z-10 animate-fadeIn">
+     <div class="flex justify-center mb-8">
+      <div class="relative">
+       <div class="w-40 h-40 rounded-2xl bg-white/10 backdrop-blur-lg flex items-center justify-center shadow-2xl border-4 border-white/30" style="animation: pulse-shadow 3s infinite;">
+        <svg class="w-24 h-24 text-white" viewbox="0 0 100 100" fill="none"><path d="M50 10 L85 25 L85 50 C85 70 70 85 50 95 C30 85 15 70 15 50 L15 25 Z" stroke="currentColor" stroke-width="4" fill="none" /> <circle cx="50" cy="45" r="12" fill="currentColor" /> <path d="M30 60 L45 75 L75 45" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+       </div>
+       <div class="absolute inset-0 bg-white blur-3xl opacity-20"></div>
+      </div>
+     </div>
+     <div>
+      <h1 id="mainTitle" class="text-7xl md:text-8xl font-black text-white mb-6 tracking-tight cyber-title" style="text-shadow: 0 0 40px rgba(255,255,255,0.3);">LEARNING LAW<br>
+       THROUGH GAMES</h1>
+      <div class="h-2 w-96 bg-gradient-to-r from-transparent via-white to-transparent mx-auto mb-8 rounded-full"></div>
+      <p id="mainSubtitle" class="text-2xl md:text-3xl text-blue-100 font-medium leading-relaxed max-w-3xl mx-auto">เรียนรู้กฎหมายผ่านเกมสนุกสนาน<br>
+        พัฒนาความรู้ทางกฎหมายด้วยประสบการณ์เชิงโต้ตอบ</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border-2 border-white/20">
+       <div class="text-6xl mb-4">
+        🎮
+       </div>
+       <div class="text-white font-bold text-2xl mb-2">
+        5 เกมสุดพิเศษ
+       </div>
+       <p class="text-blue-100">เลือกเล่นได้หลากหลายหัวข้อ</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border-2 border-white/20">
+       <div class="text-6xl mb-4">
+        📚
+       </div>
+       <div class="text-white font-bold text-2xl mb-2">
+        เรียนรู้ง่าย
+       </div>
+       <p class="text-blue-100">เข้าใจกฎหมายผ่านสถานการณ์จริง</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border-2 border-white/20">
+       <div class="text-6xl mb-4">
+        🏆
+       </div>
+       <div class="text-white font-bold text-2xl mb-2">
+        ทดสอบความรู้
+       </div>
+       <p class="text-blue-100">วัดผลและพัฒนาทักษะ</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border-2 border-white/20">
+       <div class="text-6xl mb-4">
+        ✨
+       </div>
+       <div class="text-white font-bold text-2xl mb-2">
+        เกมใหม่!
+       </div>
+       <p class="text-blue-100">กฎหมายแรงงาน</p>
+      </div>
+     </div>
+     <div class="w-full max-w-md mx-auto"><button id="enterGamesBtn" class="w-full bg-white text-blue-900 text-3xl font-black py-8 px-12 rounded-2xl border-4 border-white/50 shadow-2xl cyber-title transition-all hover:scale-105 animate-buttonPulse"> ⭐ คลิกที่นี่เพื่อเข้าเกม ⭐ </button>
+      <p class="text-white/80 text-sm mt-4">👆 กดปุ่มด้านบนเพื่อเริ่มเล่น</p>
+     </div>
+     <p class="text-blue-100 text-base">💡 เหมาะสำหรับนักเรียน นักศึกษา และผู้สนใจเรียนรู้กฎหมาย</p>
+    </div>
+   </div><!-- Game Selection Screen -->
+   <div id="gameSelectionScreen" class="hidden min-h-full p-6 relative" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);">
+    <div class="absolute inset-0 opacity-5">
+     <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 50px 50px;"></div>
+    </div>
+    <div class="max-w-7xl mx-auto py-12 relative z-10">
+     <div class="text-center mb-16 animate-fadeIn"><button id="backToLandingBtn" class="absolute top-0 left-0 text-white/70 hover:text-white flex items-center gap-2 text-lg font-semibold transition-all">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg> กลับ </button>
+      <div class="inline-block mb-6"><span class="px-6 py-3 bg-blue-500/20 border-2 border-blue-400/50 text-blue-300 rounded-full text-sm font-bold uppercase tracking-wider">เลือกเกมของคุณ</span>
+      </div>
+      <h2 class="text-5xl md:text-6xl font-black text-white mb-4 cyber-title">เกมกฎหมาย 5 หัวข้อ</h2>
+      <p class="text-xl text-blue-200">เลือกหัวข้อที่คุณสนใจและเริ่มการเรียนรู้</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-slideUp"><!-- Game 1: Cyber Crime Hunter --> <button id="game1Btn" class="game-card group relative bg-gradient-to-br from-cyan-900/30 to-blue-900/30 backdrop-blur-lg rounded-2xl p-8 border-3 border-cyan-500/30 hover:border-cyan-400 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/50 text-left">
+       <div class="absolute top-4 right-4"><span class="px-3 py-1 bg-cyan-500 text-white text-xs font-bold rounded-full">เกม 1</span>
+       </div>
+       <div class="text-6xl mb-6">
+        🔐
+       </div><h3 class="text-2xl font-black text-cyan-300 mb-3 group-hover:text-cyan-200 transition-colors cyber-title">Cyber Crime Hunter</h3><p class="text-blue-200 mb-4 leading-relaxed">ล่าอาชญากรไซเบอร์และเรียนรู้พระราชบัญญัติว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์</p>
+       <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full text-xs">การแฮก</span> <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full text-xs">ไซเบอร์</span>
+       </div>
+       <div class="flex items-center justify-between text-sm text-blue-300"><span>��️ 5-10 นาที</span> <span>📝 8 คำถาม</span>
+       </div></button> <!-- Game 2: E-Deal Master --> <button id="game2Btn" class="game-card group relative bg-gradient-to-br from-emerald-900/30 to-green-900/30 backdrop-blur-lg rounded-2xl p-8 border-3 border-emerald-500/30 hover:border-emerald-400 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/50 text-left">
+       <div class="absolute top-4 right-4"><span class="px-3 py-1 bg-emerald-500 text-white text-xs font-bold rounded-full">เกม 2</span>
+       </div>
+       <div class="text-6xl mb-6">
+        💼
+       </div><h3 class="text-2xl font-black text-emerald-300 mb-3 group-hover:text-emerald-200 transition-colors cyber-title">E-Deal Master</h3><p class="text-blue-200 mb-4 leading-relaxed">เจาะลึกกฎหมายพาณิชย์อิเล็กทรอนิกส์</p>
+       <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-xs">E-Commerce</span> <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-xs">สัญญา</span>
+       </div>
+       <div class="flex items-center justify-between text-sm text-blue-300"><span>⏱️ 5-10 นาที</span> <span>📝 8 สถานการณ์</span>
+       </div></button> <!-- Game 3: PDPA Guardian --> <button id="game3Btn" class="game-card group relative bg-gradient-to-br from-purple-900/30 to-pink-900/30 backdrop-blur-lg rounded-2xl p-8 border-3 border-purple-500/30 hover:border-purple-400 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/50 text-left">
+       <div class="absolute top-4 right-4"><span class="px-3 py-1 bg-purple-500 text-white text-xs font-bold rounded-full">เกม 3</span>
+       </div>
+       <div class="text-6xl mb-6">
+        🛡️
+       </div><h3 class="text-2xl font-black text-purple-300 mb-3 group-hover:text-purple-200 transition-colors cyber-title">PDPA Guardian</h3><p class="text-blue-200 mb-4 leading-relaxed">ปกป้องข้อมูลส่วนบุคคลด้วยพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล (PDPA)</p>
+       <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">ความเ��็นส่วนตัว</span> <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">PDPA</span>
+       </div>
+       <div class="flex items-center justify-between text-sm text-blue-300"><span>⏱️ 10-15 นาที</span> <span>📝 6 สถานการณ์</span>
+       </div></button> <!-- Game 4: IP Hero --> <button id="game4Btn" class="game-card group relative bg-gradient-to-br from-amber-900/30 to-orange-900/30 backdrop-blur-lg rounded-2xl p-8 border-3 border-amber-500/30 hover:border-amber-400 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/50 text-left">
+       <div class="absolute top-4 right-4"><span class="px-3 py-1 bg-amber-500 text-white text-xs font-bold rounded-full">เกม 4</span>
+       </div>
+       <div class="text-6xl mb-6">
+        🎨
+       </div><h3 class="text-2xl font-black text-amber-300 mb-3 group-hover:text-amber-200 transition-colors cyber-title">IP Hero</h3><p class="text-blue-200 mb-4 leading-relaxed">ปกป้องทรัพย์สินท��งปัญญาและ��ิขสิท���ิ์</p>
+       <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 bg-amber-500/20 text-amber-300 rounded-full text-xs">ลิขสิทธิ์</span> <span class="px-3 py-1 bg-amber-500/20 text-amber-300 rounded-full text-xs">��ิทธิบัตร</span>
+       </div>
+       <div class="flex items-center justify-between text-sm text-blue-300"><span>⏱️ 5-10 นาที</span> <span>📝 10 สถานการณ์</span>
+       </div></button> <!-- Game 5: Labor Law Life --> <button id="game5Btn" class="game-card group relative bg-gradient-to-br from-slate-900/30 to-gray-900/30 backdrop-blur-lg rounded-2xl p-8 border-3 border-slate-500/30 hover:border-slate-400 transition-all duration-300 hover:shadow-2xl hover:shadow-slate-500/50 text-left">
+       <div class="absolute top-4 right-4"><span class="px-3 py-1 bg-slate-500 text-white text-xs font-bold rounded-full">เกม 5 ✨</span>
+       </div>
+       <div class="text-6xl mb-6">
+        💼
+       </div><h3 class="text-2xl font-black text-slate-300 mb-3 group-hover:text-slate-200 transition-colors cyber-title">Labor Law Life</h3><p class="text-blue-200 mb-4 leading-relaxed">จำลองชีวิตการทำงานและพระราชบัญญัติคุ้มครองแรงงาน</p>
+       <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 bg-slate-500/20 text-slate-300 rounded-full text-xs">สิทธิลูกจ้าง</span> <span class="px-3 py-1 bg-slate-500/20 text-slate-300 rounded-full text-xs">การทำงาน</span>
+       </div>
+       <div class="flex items-center justify-between text-sm text-blue-300"><span>⏱️ 10-15 นาที</span> <span>📝 8 สถานการณ์</span>
+       </div></button>
+     </div>
+    </div>
+   </div><!-- All Game Screens Container -->
+   <div id="gameContainer"></div>
+  </div>
+  <script>
+    // === CONFIG ===
+    const defaultConfig = {
+      main_title: "LEARNING LAW\nTHROUGH GAMES",
+      main_subtitle: "เรียนรู้กฎหมายผ่านเกมสนุกสนาน\nพัฒนาความรู้ทางกฎหมายด้วยประสบการณ์เชิงโต้ตอบ"
+    };
+
+    async function onConfigChange(config) {
+      const mainTitleEl = document.getElementById('mainTitle');
+      const mainSubtitleEl = document.getElementById('mainSubtitle');
+      
+      if (mainTitleEl) {
+        const title = config.main_title || defaultConfig.main_title;
+        mainTitleEl.innerHTML = title.replace(/\n/g, '<br>');
+      }
+      if (mainSubtitleEl) {
+        const subtitle = config.main_subtitle || defaultConfig.main_subtitle;
+        mainSubtitleEl.innerHTML = subtitle.replace(/\n/g, '<br>');
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["main_subtitle", config.main_subtitle || defaultConfig.main_subtitle]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    
+    // === NAVIGATION ===
+    let currentGame = null;
+    
+    function showLanding() {
+      document.getElementById('landingPage').classList.remove('hidden');
+      document.getElementById('gameSelectionScreen').classList.add('hidden');
+      document.getElementById('gameContainer').innerHTML = '';
+      currentGame = null;
+    }
+    
+    function showGameSelection() {
+      document.getElementById('landingPage').classList.add('hidden');
+      document.getElementById('gameSelectionScreen').classList.remove('hidden');
+      document.getElementById('gameContainer').innerHTML = '';
+      currentGame = null;
+    }
+    
+    function loadGame(gameHTML) {
+      document.getElementById('landingPage').classList.add('hidden');
+      document.getElementById('gameSelectionScreen').classList.add('hidden');
+      document.getElementById('gameContainer').innerHTML = gameHTML;
+      
+      const scripts = document.getElementById('gameContainer').querySelectorAll('script');
+      scripts.forEach(script => {
+        const newScript = document.createElement('script');
+        newScript.textContent = script.textContent;
+        document.body.appendChild(newScript);
+      });
+    }
+    
+    document.getElementById('enterGamesBtn').addEventListener('click', showGameSelection);
+    document.getElementById('backToLandingBtn').addEventListener('click', showLanding);
+    
+    // === GAME 1: CYBER CRIME HUNTER ===
+    document.getElementById('game1Btn').addEventListener('click', () => {
+      currentGame = 'cyber';
+      const gameHTML = `
+        <div class="min-h-full cyber-crime-game" style="background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2d1b4e 100%);">
+          
+          <div id="cyberStartScreen" class="min-h-full flex items-center justify-center p-6 relative">
+            <div class="absolute inset-0 opacity-10">
+              <div class="absolute inset-0" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,255,0.1) 2px, rgba(0,255,255,0.1) 4px); background-size: 100% 4px;"></div>
+            </div>
+            
+            <div class="max-w-4xl w-full text-center space-y-10 relative z-10 animate-fadeIn">
+              <div class="flex justify-center mb-8">
+                <div class="relative">
+                  <div class="w-32 h-32 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-2xl border-4 border-cyan-400/50 animate-pulse">
+                    <span class="text-7xl">🔐</span>
+                  </div>
+                  <div class="absolute inset-0 bg-cyan-500 blur-3xl opacity-40"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="inline-block mb-4">
+                  <span class="px-6 py-3 bg-cyan-500/20 border-2 border-cyan-400/50 text-cyan-300 rounded-full text-sm font-bold uppercase tracking-wider">ความปล��ดภัยไซเบอร์</span>
+                </div>
+                <h1 class="cyber-title text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 mb-6 tracking-tight">
+                  CYBER CRIME<br>HUNTER
+                </h1>
+                <p class="text-xl md:text-2xl text-cyan-100 font-medium leading-relaxed max-w-2xl mx-auto">
+                  ล่าอาชญากรไซเบอร์และเรียนรู้พระราชบัญญัติว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์<br>
+                  พัฒนาทักษะการป้องกันภัยออนไลน์
+                </p>
+              </div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+                <div class="glass-card rounded-2xl p-6 shadow-xl border border-cyan-500/30">
+                  <div class="text-5xl mb-3">🎯</div>
+                  <div class="text-cyan-300 font-bold text-2xl mb-2">8 คำถาม</div>
+                  <p class="text-cyan-100 text-sm">ทดสอบความรู้</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 shadow-xl border border-cyan-500/30">
+                  <div class="text-5xl mb-3">⚡</div>
+                  <div class="text-cyan-300 font-bold text-2xl mb-2">เลือกคำตอบ</div>
+                  <p class="text-cyan-100 text-sm">แก้ปัญหาอาชญากรรม</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 shadow-xl border border-cyan-500/30">
+                  <div class="text-5xl mb-3">🏆</div>
+                  <div class="text-cyan-300 font-bold text-2xl mb-2">รับ��ะแนน</div>
+                  <p class="text-cyan-100 text-sm">สะสมความ��ู้</p>
+                </div>
+              </div>
+              
+              <button id="cyberStartBtn" class="w-full max-w-md mx-auto bg-gradient-to-r from-cyan-500 to-blue-600 text-white cyber-title text-2xl font-bold py-6 px-10 rounded-xl shadow-2xl border-4 border-cyan-400/30 hover:scale-105 transition-all">
+                <span class="relative z-10">🚀 เริ่มปฏิบัติการ</span>
+              </button>
+              
+              <button id="cyberBackBtn" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-4 px-10 rounded-xl shadow-lg">
+                ← กลับเลือกเกม
+              </button>
+            </div>
+          </div>
+          
+          <div id="cyberQuizScreen" class="hidden min-h-full p-6">
+            <div class="max-w-4xl mx-auto py-8">
+              
+              <div class="flex items-center justify-between mb-8">
+                <div>
+                  <div class="text-cyan-300 text-sm font-bold mb-1">คำถามที่</div>
+                  <div class="text-white text-3xl font-black cyber-title"><span id="cyberCurrentQ">1</span>/8</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-cyan-300 text-sm font-bold mb-1">คะแนน</div>
+                  <div class="text-cyan-400 text-3xl font-black"><span id="cyberScore">0</span></div>
+                </div>
+              </div>
+              
+              <div class="glass-card rounded-2xl p-8 mb-6 border-2 border-cyan-500/50">
+                <div class="flex items-start gap-4 mb-6">
+                  <div class="text-5xl">🎯</div>
+                  <div>
+                    <h3 id="cyberQuestion" class="text-2xl font-bold text-white mb-4"></h3>
+                    <p id="cyberScenario" class="text-cyan-100 text-lg leading-relaxed"></p>
+                  </div>
+                </div>
+                
+                <div id="cyberOptions" class="space-y-4"></div>
+              </div>
+              
+              <div id="cyberResult" class="hidden glass-card rounded-2xl p-8 border-4 mb-6"></div>
+              
+              <button id="cyberNextBtn" class="hidden w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white cyber-title text-xl font-bold py-5 px-12 rounded-xl shadow-lg hover:scale-105 transition-all">
+                ➡️ คำถามถัดไป
+              </button>
+            </div>
+          </div>
+          
+          <div id="cyberFinalScreen" class="hidden min-h-full flex items-center justify-center p-6">
+            <div class="max-w-3xl w-full text-center space-y-8 animate-fadeIn">
+              <div class="flex justify-center mb-6">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-2xl">
+                  <span id="cyberFinalIcon" class="text-8xl">🎉</span>
+                </div>
+              </div>
+              
+              <h2 class="cyber-title text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                ภารกิจสำเร็จ!
+              </h2>
+              
+              <div class="glass-card rounded-2xl p-8 border-2 border-cyan-500/50">
+                <p class="text-2xl text-cyan-100 mb-4">คะแนนรวม</p>
+                <div class="text-8xl font-black text-cyan-400 mb-4"><span id="cyberFinalScore">0</span></div>
+                <p id="cyberFinalMessage" class="text-xl text-white font-bold"></p>
+              </div>
+              
+              <div class="flex flex-col sm:flex-row gap-4">
+                <button id="cyberRetryBtn" class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 text-white cyber-title text-xl font-bold py-5 rounded-xl hover:scale-105 transition-all">
+                  🔄 เล่นใหม่
+                </button>
+                <button id="cyberBackToMenuBtn" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white cyber-title text-xl font-bold py-5 rounded-xl">
+                  🏠 กลับเลือกเกม
+                </button>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      `;
+      
+      loadGame(gameHTML);
+      initCyberGame();
+    });
+    
+    function initCyberGame() {
+      const questions = [
+        {
+          question: "แฮ็กเกอร์ใช้ Phishing โจมตี",
+          scenario: "คุณได้รับอีเมลปลอมจากธนาคาร ขอให้คลิกลิงก์เพื่ออัปเดตข้อมูล",
+          options: ["ไม่สนใจ", "แจ้งธนาคารและเจ้าหน้าที่", "คลิกลิงก์ดู", "ส่งต่อเพื่อน"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "มัลแวร์โจมตีระบบ",
+          scenario: "คอมพิวเตอร์ของบริษัทถูกไวรัส Ransomware เข้ารหัสไฟล์ทั้งหมด",
+          options: ["จ่ายค่าไถ่ทันที", "แจ้งความและใช้ Backup", "ลบไฟล์ทั้งหมด", "ปิดเครื่อง"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "การละเมิดข้อมูลส่วนบุคคล",
+          scenario: "พบว่ามีคนนำข้อมูลลูกค้าไปขายในตลาดมืด",
+          options: ["เก็บเงินค่าเสียหาย", "แจ้ง สบช. และเจ้าของข้อมูล", "ฟ้องเอง", "ไม่ทำอะไร"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "Denial of Service (DoS)",
+          scenario: "เว็บ��ซต์บริษัทถูกโจมตี DoS จนใช้งานไม่ได้",
+          options: ["ปิดเว็บไซต์", "แจ้งความและใช้ DDoS Protection", "โจมตีตอบ", "รอให้หาย"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "การปลอมแปลงข้อมูล",
+          scenario: "มีคนปลอมเว็บไซต์ราชการเพื่อขโมยข้อมูล",
+          options: ["แชร์เตือนเพื่อน", "แจ้งตำรวจไซเบอร์", "คลิกเข้าไปดู", "ไม่สนใจ"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "การโจรกรรมทรัพย์สินทางปัญญา",
+          scenario: "พบซอฟต์แวร์ละเมิดลิขสิทธิ์ในบริษัท",
+          options: ["ใช้ต่อ", "ลบและซื้อของแท้", "ขายต่อ", "ดาวน์โหลดเพิ่ม"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "Social Engineering",
+          scenario: "มีคนแกล้งเป็น IT โทรมาขอรหัสผ่าน",
+          options: ["บอกรหัส", "ปฏิเสธและแจ้ง IT จริง", "ถามข้อมูลเขา", "ตั้งรหัสใหม่"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "การแพร่ข่าวปลอมออนไลน์",
+          scenario: "พบข่าวปลอมที่ทำให้เกิดความเสียหายต่อบุคคล",
+          options: ["แชร์ต่อ", "แจ้งควา��และรายงาน", "คอมเมนต์ด่า", "ไลค์"],
+          correct: 1,
+          points: 10
+        }
+      ];
+      
+      let currentQ = 0;
+      let score = 0;
+      
+      function showCyberScreen(screen) {
+        ['cyberStartScreen', 'cyberQuizScreen', 'cyberFinalScreen'].forEach(s => {
+          const el = document.getElementById(s);
+          if (el) el.classList.add('hidden');
+        });
+        const target = document.getElementById(screen);
+        if (target) target.classList.remove('hidden');
+      }
+      
+      function loadQuestion() {
+        const q = questions[currentQ];
+        document.getElementById('cyberCurrentQ').textContent = currentQ + 1;
+        document.getElementById('cyberQuestion').textContent = q.question;
+        document.getElementById('cyberScenario').textContent = q.scenario;
+        document.getElementById('cyberScore').textContent = score;
+        
+        const container = document.getElementById('cyberOptions');
+        container.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left p-4 rounded-xl bg-cyan-900/30 border-2 border-cyan-500/30 text-white hover:border-cyan-400 hover:bg-cyan-800/40 transition-all';
+          btn.innerHTML = `<span class="font-bold text-cyan-400">${String.fromCharCode(65+i)}.</span> ${opt}`;
+          btn.addEventListener('click', () => checkAnswer(i, btn));
+          container.appendChild(btn);
+        });
+        
+        document.getElementById('cyberResult').classList.add('hidden');
+        document.getElementById('cyberNextBtn').classList.add('hidden');
+      }
+      
+      function checkAnswer(selected, btn) {
+        const q = questions[currentQ];
+        const allBtns = document.querySelectorAll('#cyberOptions button');
+        allBtns.forEach(b => b.style.pointerEvents = 'none');
+        
+        const result = document.getElementById('cyberResult');
+        if (selected === q.correct) {
+          btn.style.borderColor = '#10b981';
+          btn.style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+          score += q.points;
+          result.className = 'glass-card rounded-2xl p-8 border-4 border-green-500';
+          result.innerHTML = `<div class="text-6xl mb-4">✅</div><div class="text-2xl font-bold text-green-400">ถูกต้อง! +${q.points} คะแนน</div>`;
+        } else {
+          btn.style.borderColor = '#ef4444';
+          btn.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+          allBtns[q.correct].style.borderColor = '#10b981';
+          allBtns[q.correct].style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+          result.className = 'glass-card rounded-2xl p-8 border-4 border-red-500';
+          result.innerHTML = `<div class="text-6xl mb-4">❌</div><div class="text-2xl font-bold text-red-400">ไม่ถูกต้อง</div>`;
+        }
+        
+        result.classList.remove('hidden');
+        document.getElementById('cyberScore').textContent = score;
+        document.getElementById('cyberNextBtn').classList.remove('hidden');
+      }
+      
+      function showFinal() {
+        showCyberScreen('cyberFinalScreen');
+        document.getElementById('cyberFinalScore').textContent = score;
+        const pct = (score / 100) * 100;
+        let msg, icon;
+        if (pct >= 80) { msg = 'ยอดเ���ี่ยม! คุณ��ือผู้เชี่ยวชาญด้านความปลอดภัยไซเบอ��์'; icon = '🏆'; }
+        else if (pct >= 60) { msg = 'ดีมาก! คุณมีความรู้พื้นฐานที่ดี'; icon = '⭐'; }
+        else { msg = 'พอใช้ ควรศึกษาเพิ่มเต��ม'; icon = '📚'; }
+        document.getElementById('cyberFinalMessage').textContent = msg;
+        document.getElementById('cyberFinalIcon').textContent = icon;
+      }
+      
+      const startBtn = document.getElementById('cyberStartBtn');
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          showCyberScreen('cyberQuizScreen');
+          loadQuestion();
+        });
+      }
+      
+      const nextBtn = document.getElementById('cyberNextBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          currentQ++;
+          if (currentQ < questions.length) {
+            loadQuestion();
+          } else {
+            showFinal();
+          }
+        });
+      }
+      
+      const retryBtn = document.getElementById('cyberRetryBtn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          currentQ = 0;
+          score = 0;
+          showCyberScreen('cyberQuizScreen');
+          loadQuestion();
+        });
+      }
+      
+      const backBtns = document.querySelectorAll('#cyberBackBtn, #cyberBackToMenuBtn');
+      backBtns.forEach(btn => {
+        btn.addEventListener('click', showGameSelection);
+      });
+    }
+    
+    // === GAME 2: E-DEAL MASTER ===
+    document.getElementById('game2Btn').addEventListener('click', () => {
+      currentGame = 'edeal';
+      const gameHTML = `
+        <div class="min-h-full edeal-game" style="background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);">
+          
+          <div id="edealStartScreen" class="min-h-full flex items-center justify-center p-6">
+            <div class="max-w-4xl w-full text-center space-y-10 animate-fadeIn">
+              <div class="flex justify-center mb-8">
+                <div class="w-32 h-32 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-2xl border-4 border-emerald-400/50 animate-pulse">
+                  <span class="text-7xl">💼</span>
+                </div>
+              </div>
+              
+              <div>
+                <div class="inline-block mb-4">
+                  <span class="px-6 py-3 bg-emerald-500/20 border-2 border-emerald-400/50 text-emerald-300 rounded-full text-sm font-bold uppercase tracking-wider">พาณิชย์อิเล็กทรอนิกส์</span>
+                </div>
+                <h1 class="cyber-title text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-green-500 mb-6">
+                  E-DEAL<br>MASTER
+                </h1>
+                <p class="text-xl md:text-2xl text-emerald-100 font-medium leading-relaxed max-w-2xl mx-auto">
+                  เจาะลึกกฎหมายพาณิชย์อิเล็กทรอนิกส์<br>
+                  เข้าใจสัญญาและการท���ธุรกรรมออนไลน์
+                </p>
+              </div>
+              
+              <button id="edealStartBtn" class="w-full max-w-md mx-auto bg-gradient-to-r from-emerald-500 to-green-600 text-white cyber-title text-2xl font-bold py-6 px-10 rounded-xl shadow-2xl hover:scale-105 transition-all">
+                🚀 เริ่มเกม
+              </button>
+              
+              <button id="edealBackBtn" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-4 px-10 rounded-xl shadow-lg">
+                ← กลับเลื���กเกม
+              </button>
+            </div>
+          </div>
+          
+          <div id="edealQuizScreen" class="hidden min-h-full p-6">
+            <div class="max-w-4xl mx-auto py-8">
+              <div class="flex items-center justify-between mb-8">
+                <div>
+                  <div class="text-emerald-300 text-sm font-bold mb-1">คำถามที่</div>
+                  <div class="text-white text-3xl font-black cyber-title"><span id="edealCurrentQ">1</span>/8</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-emerald-300 text-sm font-bold mb-1">คะแนน</div>
+                  <div class="text-emerald-400 text-3xl font-black"><span id="edealScore">0</span></div>
+                </div>
+              </div>
+              
+              <div class="glass-card rounded-2xl p-8 mb-6 border-2 border-emerald-500/50">
+                <div class="flex items-start gap-4 mb-6">
+                  <div class="text-5xl">💼</div>
+                  <div>
+                    <h3 id="edealQuestion" class="text-2xl font-bold text-white mb-4"></h3>
+                    <p id="edealScenario" class="text-emerald-100 text-lg leading-relaxed"></p>
+                  </div>
+                </div>
+                <div id="edealOptions" class="space-y-4"></div>
+              </div>
+              
+              <div id="edealResult" class="hidden glass-card rounded-2xl p-8 border-4 mb-6"></div>
+              <button id="edealNextBtn" class="hidden w-full bg-gradient-to-r from-emerald-500 to-green-600 text-white cyber-title text-xl font-bold py-5 px-12 rounded-xl shadow-lg hover:scale-105 transition-all">
+                ➡️ คำถามถัดไป
+              </button>
+            </div>
+          </div>
+          
+          <div id="edealFinalScreen" class="hidden min-h-full flex items-center justify-center p-6">
+            <div class="max-w-3xl w-full text-center space-y-8 animate-fadeIn">
+              <div class="flex justify-center mb-6">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-2xl">
+                  <span id="edealFinalIcon" class="text-8xl">🎉</span>
+                </div>
+              </div>
+              
+              <h2 class="cyber-title text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-green-500">
+                สำเร็จ!
+              </h2>
+              
+              <div class="glass-card rounded-2xl p-8 border-2 border-emerald-500/50">
+                <p class="text-2xl text-emerald-100 mb-4">คะแนนรวม</p>
+                <div class="text-8xl font-black text-emerald-400 mb-4"><span id="edealFinalScore">0</span></div>
+                <p id="edealFinalMessage" class="text-xl text-white font-bold"></p>
+              </div>
+              
+              <div class="flex flex-col sm:flex-row gap-4">
+                <button id="edealRetryBtn" class="flex-1 bg-gradient-to-r from-emerald-500 to-green-600 text-white cyber-title text-xl font-bold py-5 rounded-xl hover:scale-105 transition-all">
+                  🔄 เล่นใหม่
+                </button>
+                <button id="edealBackToMenuBtn" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white cyber-title text-xl font-bold py-5 rounded-xl">
+                  🏠 กลับเลือกเกม
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      loadGame(gameHTML);
+      initEdealGame();
+    });
+    
+    function initEdealGame() {
+      const questions = [
+        {
+          question: "สัญญาอิเล็กทรอนิกส์",
+          scenario: "คุณซื้อสินค้าออนไลน์ แต่ร้านค้าไม่ส่งสินค้า",
+          options: ["ยอมรับ", "ใช้หลักฐานอีเมลฟ้องร้อง", "ด่าในโซเชียล", "ไม่ทำอะไร"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "ลายเซ็นอิเล็กทรอนิกส์",
+          scenario: "บริษัทขอให้คุณเซ็นสัญญาผ่าน E-Signature",
+          options: ["ปฏิเสธ", "เซ็นได้ มีผลทางกฎหมาย", "ขอเซ็นกระดาษ", "ไม่น่าเชื่อถือ"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "การคุ้มครองผู้บริโภค",
+          scenario: "��ินค้าที่ซื้อออนไลน์ไม่ตรงตามรูป",
+          options: ["เก็บไว้", "ใช้��ิทธิ์คืนสินค้า 7 วัน", "โพสต์ด่า", "ทิ้ง"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "ข้อมูลบัตรเครดิต",
+          scenario: "เว็บไซต์ขอข้อมูลบัตรเครดิตแต่ไม่มี HTTPS",
+          options: ["ใส่ข้อมูล", "ไม่ทำธุรกรรม", "ลองดู", "ถามเพื่อน"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "นโยบายความเป็นส่วนตัว",
+          scenario: "แอปขอเข้าถึงข้อมูลมากเกินความจำเป็น",
+          options: ["อนุญาตทั้งหมด", "ปฏิเสธและหาทางเลือกอื่น", "ไม่สนใจ", "ติดตั้งต่อ"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "การหลอกลวงออนไลน์",
+          scenario: "ได้รับข้อความว่าถูกรางวัล ขอข้อมูลส่วนตัว",
+          options: ["ให้ข้อมูล", "ไม่เชื่อและรายงาน", "ส่งต่อเพื่อน", "คลิกลิงก์"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "ข้อกำหนดการใช้งาน",
+          scenario: "คุณไม่อ่าน Terms & Conditions ก่อนกดยอมรับ",
+          options: ["ไม่เป็นไ���", "ควรอ่านก่อนยอมรับ", "ไม่สำ���ัญ", "ข้ามไป"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "กา���โอนเงินออนไลน์",
+          scenario: "คนแปลกหน้าขอให้โอนเงินก่อนส่งสินค้า",
+          options: ["โอนเลย", "ใช้ระบบ COD หรือ Escrow", "เชื่อใจเขา", "โอนครึ่งหนึ่ง"],
+          correct: 1,
+          points: 10
+        }
+      ];
+      
+      let currentQ = 0;
+      let score = 0;
+      
+      function showEdealScreen(screen) {
+        ['edealStartScreen', 'edealQuizScreen', 'edealFinalScreen'].forEach(s => {
+          const el = document.getElementById(s);
+          if (el) el.classList.add('hidden');
+        });
+        const target = document.getElementById(screen);
+        if (target) target.classList.remove('hidden');
+      }
+      
+      function loadQuestion() {
+        const q = questions[currentQ];
+        document.getElementById('edealCurrentQ').textContent = currentQ + 1;
+        document.getElementById('edealQuestion').textContent = q.question;
+        document.getElementById('edealScenario').textContent = q.scenario;
+        document.getElementById('edealScore').textContent = score;
+        
+        const container = document.getElementById('edealOptions');
+        container.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left p-4 rounded-xl bg-emerald-900/30 border-2 border-emerald-500/30 text-white hover:border-emerald-400 hover:bg-emerald-800/40 transition-all';
+          btn.innerHTML = `<span class="font-bold text-emerald-400">${String.fromCharCode(65+i)}.</span> ${opt}`;
+          btn.addEventListener('click', () => checkAnswer(i, btn));
+          container.appendChild(btn);
+        });
+        
+        document.getElementById('edealResult').classList.add('hidden');
+        document.getElementById('edealNextBtn').classList.add('hidden');
+      }
+      
+      function checkAnswer(selected, btn) {
+        const q = questions[currentQ];
+        const allBtns = document.querySelectorAll('#edealOptions button');
+        allBtns.forEach(b => b.style.pointerEvents = 'none');
+        
+        const result = document.getElementById('edealResult');
+        if (selected === q.correct) {
+          btn.style.borderColor = '#10b981';
+          btn.style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+          score += q.points;
+          result.className = 'glass-card rounded-2xl p-8 border-4 border-green-500';
+          result.innerHTML = `<div class="text-6xl mb-4">✅</div><div class="text-2xl font-bold text-green-400">ถูกต้อง! +${q.points} คะแนน</div>`;
+        } else {
+          btn.style.borderColor = '#ef4444';
+          btn.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+          allBtns[q.correct].style.borderColor = '#10b981';
+          allBtns[q.correct].style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+          result.className = 'glass-card rounded-2xl p-8 border-4 border-red-500';
+          result.innerHTML = `<div class="text-6xl mb-4">❌</div><div class="text-2xl font-bold text-red-400">���ม่ถูกต้อง</div>`;
+        }
+        
+        result.classList.remove('hidden');
+        document.getElementById('edealScore').textContent = score;
+        document.getElementById('edealNextBtn').classList.remove('hidden');
+      }
+      
+      function showFinal() {
+        showEdealScreen('edealFinalScreen');
+        document.getElementById('edealFinalScore').textContent = score;
+        const pct = (score / 100) * 100;
+        let msg, icon;
+        if (pct >= 80) { msg = 'ยอดเยี่ยม! คุณเป็นผู้เชี่ยวชาญ E-Commerce'; icon = '🏆'; }
+        else if (pct >= 60) { msg = 'ดีมาก! มีความรู้ดี'; icon = '⭐'; }
+        else { msg = 'พอใช้ ควรศึกษาเพิ่ม'; icon = '📚'; }
+        document.getElementById('edealFinalMessage').textContent = msg;
+        document.getElementById('edealFinalIcon').textContent = icon;
+      }
+      
+      document.getElementById('edealStartBtn').addEventListener('click', () => {
+        showEdealScreen('edealQuizScreen');
+        loadQuestion();
+      });
+      
+      document.getElementById('edealNextBtn').addEventListener('click', () => {
+        currentQ++;
+        if (currentQ < questions.length) {
+          loadQuestion();
+        } else {
+          showFinal();
+        }
+      });
+      
+      document.getElementById('edealRetryBtn').addEventListener('click', () => {
+        currentQ = 0;
+        score = 0;
+        showEdealScreen('edealQuizScreen');
+        loadQuestion();
+      });
+      
+      document.querySelectorAll('#edealBackBtn, #edealBackToMenuBtn').forEach(btn => {
+        btn.addEventListener('click', showGameSelection);
+      });
+    }
+
+    // === GAME 3: PDPA GUARDIAN ===
+    document.getElementById('game3Btn').addEventListener('click', () => {
+      currentGame = 'pdpa';
+      const gameHTML = `
+        <div class="min-h-full pdpa-game" style="background: linear-gradient(135deg, #581c87 0%, #7e22ce 50%, #a855f7 100%);">
+          
+          <div id="pdpaStartScreen" class="min-h-full flex items-center justify-center p-6">
+            <div class="max-w-4xl w-full text-center space-y-10 animate-fadeIn">
+              <div class="flex justify-center mb-8">
+                <div class="w-32 h-32 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center shadow-2xl border-4 border-purple-400/50 animate-pulse">
+                  <span class="text-7xl">🛡️</span>
+                </div>
+              </div>
+              
+              <div>
+                <div class="inline-block mb-4">
+                  <span class="px-6 py-3 bg-purple-500/20 border-2 border-purple-400/50 text-purple-300 rounded-full text-sm font-bold uppercase tracking-wider">ข้อมูลส่วนบุคคล</span>
+                </div>
+                <h1 class="cyber-title text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-6">
+                  PDPA<br>GUARDIAN
+                </h1>
+                <p class="text-xl md:text-2xl text-purple-100 font-medium leading-relaxed max-w-2xl mx-auto">
+                  ปกป้องข้อมูลส่วนบุคคลด้วยพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล (PDPA)<br>
+                  เรียนรู้สิทธิและหน้าที่ตามกฎหมาย
+                </p>
+              </div>
+              
+              <button id="pdpaStartBtn" class="w-full max-w-md mx-auto bg-gradient-to-r from-purple-500 to-pink-600 text-white cyber-title text-2xl font-bold py-6 px-10 rounded-xl shadow-2xl hover:scale-105 transition-all">
+                🚀 เริ่มเกม
+              </button>
+              
+              <button id="pdpaBackBtn" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-4 px-10 rounded-xl shadow-lg">
+                ← กลับเลือกเกม
+              </button>
+            </div>
+          </div>
+          
+          <div id="pdpaQuizScreen" class="hidden min-h-full p-6">
+            <div class="max-w-4xl mx-auto py-8">
+              <div class="flex items-center justify-between mb-8">
+                <div>
+                  <div class="text-purple-300 text-sm font-bold mb-1">สถานการณ์ที่</div>
+                  <div class="text-white text-3xl font-black cyber-title"><span id="pdpaCurrentQ">1</span>/6</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-purple-300 text-sm font-bold mb-1">คะแนน</div>
+                  <div class="text-purple-400 text-3xl font-black"><span id="pdpaScore">0</span></div>
+                </div>
+              </div>
+              
+              <div class="glass-card rounded-2xl p-8 mb-6 border-2 border-purple-500/50">
+                <div class="flex items-start gap-4 mb-6">
+                  <div class="text-5xl">🛡��</div>
+                  <div>
+                    <h3 id="pdpaQuestion" class="text-2xl font-bold text-white mb-4"></h3>
+                    <p id="pdpaScenario" class="text-purple-100 text-lg leading-relaxed"></p>
+                  </div>
+                </div>
+                <div id="pdpaOptions" class="space-y-4"></div>
+              </div>
+              
+              <div id="pdpaResult" class="hidden glass-card rounded-2xl p-8 border-4 mb-6"></div>
+              <button id="pdpaNextBtn" class="hidden w-full bg-gradient-to-r from-purple-500 to-pink-600 text-white cyber-title text-xl font-bold py-5 px-12 rounded-xl shadow-lg hover:scale-105 transition-all">
+                ➡️ ��ถานการณ์��ัดไป
+              </button>
+            </div>
+          </div>
+          
+          <div id="pdpaFinalScreen" class="hidden min-h-full flex items-center justify-center p-6">
+            <div class="max-w-3xl w-full text-center space-y-8 animate-fadeIn">
+              <div class="flex justify-center mb-6">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center shadow-2xl">
+                  <span id="pdpaFinalIcon" class="text-8xl">🎉</span>
+                </div>
+              </div>
+              
+              <h2 class="cyber-title text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">
+                ภารกิจสำเร็จ!
+              </h2>
+              
+              <div class="glass-card rounded-2xl p-8 border-2 border-purple-500/50">
+                <p class="text-2xl text-purple-100 mb-4">คะแนน��วม</p>
+                <div class="text-8xl font-black text-purple-400 mb-4"><span id="pdpaFinalScore">0</span></div>
+                <p id="pdpaFinalMessage" class="text-xl text-white font-bold"></p>
+              </div>
+              
+              <div class="flex flex-col sm:flex-row gap-4">
+                <button id="pdpaRetryBtn" class="flex-1 bg-gradient-to-r from-purple-500 to-pink-600 text-white cyber-title text-xl font-bold py-5 rounded-xl hover:scale-105 transition-all">
+                  🔄 เล่นใหม่
+                </button>
+                <button id="pdpaBackToMenuBtn" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white cyber-title text-xl font-bold py-5 rounded-xl">
+                  🏠 กลับเลือกเกม
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      loadGame(gameHTML);
+      initPdpaGame();
+    });
+    
+    function initPdpaGame() {
+      const questions = [
+        {
+          question: "การเก็บรวบรวมข้อมูล",
+          scenario: "บริษัทเก็บข้อมูลส่วนบุคคลโดยไม่แจ้งวัตถุประสงค์",
+          options: ["ยอมรับ", "ขอให้แจ้งวัตถุประสงค์ชัดเจน", "ไม่สนใจ", "ให้ข้อมูลเลย"],
+          correct: 1,
+          points: 20
+        },
+        {
+          question: "สิทธิในการเข้าถึงข้อมูล",
+          scenario: "คุณต้องการทราบว่าบริษัทเก็บข้อมูลอะไรของคุณบ้าง",
+          options: ["ไม่สามารถขอได้", "มีสิทธิ์ขอเข้าถึงข้อมูล", "ต้องจ่า��เงิน", "รอให��บริษัทบอกเอง"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "การลบข้อมูล",
+          scenario: "คุณต้องการให้บริษัทลบข้อมูลส่วนบุคคลของคุณ",
+          options: ["ไม่ได้", "มีสิทธิ์ขอลบได้", "รอ 10 ปี", "ต้องฟ้อง"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "กา��แชร์ข้อมูลกับบุคคลที่สาม",
+          scenario: "���ริษัทต้องการแชร์ข้อมูลคุณให้บริษัทอื่น",
+          options: ["ทำได้เลย", "ต้องขอคว��มยินยอมก่อน", "ไม่ต้อ���บอก", "แชร์ได้��มด"],
+          correct: 1,
+          points: 20
+        },
+        {
+          question: "ข้อมูลรั่วไหล",
+          scenario: "บริษัทถูกแฮ็กและข้อมูลของคุณรั่วไหล",
+          options: ["ยอมรับ", "บริษัทต้องแจ้งและรับผิดชอบ", "ไม่เป็นไร", "โทษตัวเอง"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "การถอนความยินยอม",
+          scenario: "คุณเคยยินยอมให้ใช้ข้อมูล แต่ตอนนี้��ม่ต้องการแล้ว",
+          options: ["ถอนไม่ได้", "มีสิทธิ์ถอนความยินยอม", "ต้องรอครบสัญญา", "ต้องจ่ายค่าปร��บ"],
+          correct: 1,
+          points: 15
+        }
+      ];
+      
+      let currentQ = 0;
+      let score = 0;
+      
+      function showPdpaScreen(screen) {
+        ['pdpaStartScreen', 'pdpaQuizScreen', 'pdpaFinalScreen'].forEach(s => {
+          const el = document.getElementById(s);
+          if (el) el.classList.add('hidden');
+        });
+        const target = document.getElementById(screen);
+        if (target) target.classList.remove('hidden');
+      }
+      
+      function loadQuestion() {
+        const q = questions[currentQ];
+        document.getElementById('pdpaCurrentQ').textContent = currentQ + 1;
+        document.getElementById('pdpaQuestion').textContent = q.question;
+        document.getElementById('pdpaScenario').textContent = q.scenario;
+        document.getElementById('pdpaScore').textContent = score;
+        
+        const container = document.getElementById('pdpaOptions');
+        container.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left p-4 rounded-xl bg-purple-900/30 border-2 border-purple-500/30 text-white hover:border-purple-400 hover:bg-purple-800/40 transition-all';
+          btn.innerHTML = `<span class="font-bold text-purple-400">${String.fromCharCode(65+i)}.</span> ${opt}`;
+          btn.addEventListener('click', () => checkAnswer(i, btn));
+          container.appendChild(btn);
+        });
+        
+        document.getElementById('pdpaResult').classList.add('hidden');
+        document.getElementById('pdpaNextBtn').classList.add('hidden');
+      }
+      
+      function checkAnswer(selected, btn) {
+        const q = questions[currentQ];
+        const allBtns = document.querySelectorAll('#pdpaOptions button');
+        allBtns.forEach(b => b.style.pointerEvents = 'none');
+        
+        const result = document.getElementById('pdpaResult');
+        if (selected === q.correct) {
+          btn.style.borderColor = '#10b981';
+          btn.style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+          score += q.points;
+          result.className = 'glass-card rounded-2xl p-8 border-4 border-green-500';
+          result.innerHTML = `<div class="text-6xl mb-4">✅</div><div class="text-2xl font-bold text-green-400">ถูกต้อง! +${q.points} คะแนน</div>`;
+        } else {
+          btn.style.borderColor = '#ef4444';
+          btn.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+          allBtns[q.correct].style.borderColor = '#10b981';
+          allBtns[q.correct].style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+          result.className = 'glass-card rounded-2xl p-8 border-4 border-red-500';
+          result.innerHTML = `<div class="text-6xl mb-4">❌</div><div class="text-2xl font-bold text-red-400">ไม่ถูกต้อง</div>`;
+        }
+        
+        result.classList.remove('hidden');
+        document.getElementById('pdpaScore').textContent = score;
+        document.getElementById('pdpaNextBtn').classList.remove('hidden');
+      }
+      
+      function showFinal() {
+        showPdpaScreen('pdpaFinalScreen');
+        document.getElementById('pdpaFinalScore').textContent = score;
+        const pct = (score / 100) * 100;
+        let msg, icon;
+        if (pct >= 80) { msg = 'ยอดเยี่ยม! คุณเข้าใจ PDPA เป็นอย่างดี'; icon = '🏆'; }
+        else if (pct >= 60) { msg = 'ดีมาก! มีความรู้พื้นฐานที่ดี'; icon = '⭐'; }
+        else { msg = 'พอใช้ ควรศึกษา PDPA เพิ่มเติม'; icon = '📚'; }
+        document.getElementById('pdpaFinalMessage').textContent = msg;
+        document.getElementById('pdpaFinalIcon').textContent = icon;
+      }
+      
+      document.getElementById('pdpaStartBtn').addEventListener('click', () => {
+        showPdpaScreen('pdpaQuizScreen');
+        loadQuestion();
+      });
+      
+      document.getElementById('pdpaNextBtn').addEventListener('click', () => {
+        currentQ++;
+        if (currentQ < questions.length) {
+          loadQuestion();
+        } else {
+          showFinal();
+        }
+      });
+      
+      document.getElementById('pdpaRetryBtn').addEventListener('click', () => {
+        currentQ = 0;
+        score = 0;
+        showPdpaScreen('pdpaQuizScreen');
+        loadQuestion();
+      });
+      
+      document.querySelectorAll('#pdpaBackBtn, #pdpaBackToMenuBtn').forEach(btn => {
+        btn.addEventListener('click', showGameSelection);
+      });
+    }
+
+    // === GAME 4: IP HERO ===
+    document.getElementById('game4Btn').addEventListener('click', () => {
+      currentGame = 'ip';
+      const gameHTML = `
+        <div class="min-h-full ip-game" style="background: linear-gradient(135deg, #78350f 0%, #92400e 50%, #ea580c 100%);">
+          
+          <div id="ipStartScreen" class="min-h-full flex items-center justify-center p-6">
+            <div class="max-w-4xl w-full text-center space-y-10 animate-fadeIn">
+              <div class="flex justify-center mb-8">
+                <div class="w-32 h-32 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-2xl border-4 border-amber-400/50 animate-pulse">
+                  <span class="text-7xl">🎨</span>
+                </div>
+              </div>
+              
+              <div>
+                <div class="inline-block mb-4">
+                  <span class="px-6 py-3 bg-amber-500/20 border-2 border-amber-400/50 text-amber-300 rounded-full text-sm font-bold uppercase tracking-wider">ทรัพย์สินทางปัญญา</span>
+                </div>
+                <h1 class="cyber-title text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 mb-6">
+                  IP HERO
+                </h1>
+                <p class="text-xl md:text-2xl text-amber-100 font-medium leading-relaxed max-w-2xl mx-auto">
+                  ปกป้องทรัพย์สินทางปัญญาและลิขสิทธิ์<br>
+                  เรียนรู้การคุ้มครองผลงานสร้างสรรค์
+                </p>
+              </div>
+              
+              <button id="ipStartBtn" class="w-full max-w-md mx-auto bg-gradient-to-r from-amber-500 to-orange-600 text-white cyber-title text-2xl font-bold py-6 px-10 rounded-xl shadow-2xl hover:scale-105 transition-all">
+                🚀 เริ่มเกม
+              </button>
+              
+              <button id="ipBackBtn" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-4 px-10 rounded-xl shadow-lg">
+                ← กลับเลือกเกม
+              </button>
+            </div>
+          </div>
+          
+          <div id="ipQuizScreen" class="hidden min-h-full p-6">
+            <div class="max-w-4xl mx-auto py-8">
+              <div class="flex items-center justify-between mb-8">
+                <div>
+                  <div class="text-amber-300 text-sm font-bold mb-1">คำถามที่</div>
+                  <div class="text-white text-3xl font-black cyber-title"><span id="ipCurrentQ">1</span>/10</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-amber-300 text-sm font-bold mb-1">คะแนน</div>
+                  <div class="text-amber-400 text-3xl font-black"><span id="ipScore">0</span></div>
+                </div>
+              </div>
+              
+              <div class="glass-card rounded-2xl p-8 mb-6 border-2 border-amber-500/50">
+                <div class="flex items-start gap-4 mb-6">
+                  <div class="text-5xl">🎨</div>
+                  <div>
+                    <h3 id="ipQuestion" class="text-2xl font-bold text-white mb-4"></h3>
+                    <p id="ipScenario" class="text-amber-100 text-lg leading-relaxed"></p>
+                  </div>
+                </div>
+                <div id="ipOptions" class="space-y-4"></div>
+              </div>
+              
+              <div id="ipResult" class="hidden glass-card rounded-2xl p-8 border-4 mb-6"></div>
+              <button id="ipNextBtn" class="hidden w-full bg-gradient-to-r from-amber-500 to-orange-600 text-white cyber-title text-xl font-bold py-5 px-12 rounded-xl shadow-lg hover:scale-105 transition-all">
+                ➡️ คำถามถัดไป
+              </button>
+            </div>
+          </div>
+          
+          <div id="ipFinalScreen" class="hidden min-h-full flex items-center justify-center p-6">
+            <div class="max-w-3xl w-full text-center space-y-8 animate-fadeIn">
+              <div class="flex justify-center mb-6">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-2xl">
+                  <span id="ipFinalIcon" class="text-8xl">🎉</span>
+                </div>
+              </div>
+              
+              <h2 class="cyber-title text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">
+                ภารกิจสำเร็จ!
+              </h2>
+              
+              <div class="glass-card rounded-2xl p-8 border-2 border-amber-500/50">
+                <p class="text-2xl text-amber-100 mb-4">คะแนนรวม</p>
+                <div class="text-8xl font-black text-amber-400 mb-4"><span id="ipFinalScore">0</span></div>
+                <p id="ipFinalMessage" class="text-xl text-white font-bold"></p>
+              </div>
+              
+              <div class="flex flex-col sm:flex-row gap-4">
+                <button id="ipRetryBtn" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-600 text-white cyber-title text-xl font-bold py-5 rounded-xl hover:scale-105 transition-all">
+                  🔄 เล่นใหม่
+                </button>
+                <button id="ipBackToMenuBtn" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white cyber-title text-xl font-bold py-5 rounded-xl">
+                  🏠 กลับเลือกเกม
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      loadGame(gameHTML);
+      initIpGame();
+    });
+    
+    function initIpGame() {
+      const questions = [
+        {
+          question: "ลิขสิทธิ์เพลง",
+          scenario: "คุณต้องการใช้เพลงดังในวิดีโอ YouTube",
+          options: ["ใช้เลย", "ขอลิขสิทธิ์หรือใช้เพลง Royalty-free", "ก๊อปปี้", "ไม่เป็นไร"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "ลิขสิทธิ์ภาพถ่าย",
+          scenario: "พบภาพสวยบน Google ต้องการใช้ในงานพรีเซนต์",
+          options: ["ดาวน์โหลดใช้", "ขอลิขสิทธิ์หรือใช้ภาพ Free Stock", "ใช้ไม่บอก", "ลบชื่อผู้ถ่าย"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "เครื่องหมายการค้า",
+          scenario: "คุณต้องการตั้งชื่อร้า��เหมือนแบรนด์ดัง",
+          options: ["ตั้งเลย", "ตรวจสอบเครื่องหมายการค้าก่อน", "เพิ่มคำข้างหลัง", "ลอกเลย"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "สิทธิบัตร",
+          scenario: "คุณคิดค้นนวัตกรรมใหม่",
+          options: ["เก็บไว้เอง", "จดสิทธิบัตรทันที", "บอกคนอื่น", "ขายความคิด"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "ละเมิดลิขสิทธิ์หนังสือ",
+          scenario: "มีคนถ่ายสำเนาหนังสือทั้งเล่มแจกฟรี",
+          options: ["ดาวน์โหลด", "ร��ยงานการละเมิด", "แชร์ต่อ", "ซื้อของปลอมถูก"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "ซอฟต์���วร์ละเมิดลิขสิทธิ์",
+          scenario: "เพื่อนให้ซอฟต์แวร์แคร็กมาใช้",
+          options: ["ใช้เลย", "ปฏิเสธและซื้อของแท้", "ติดตั้งลองดู", "ขอเพิ่ม"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "งานออกแบบกราฟิก",
+          scenario: "ลูกค้าขอให้ออกแบบโลโก้เหมือนแบรนด์ดัง",
+          options: ["ทำตาม", "ปฏิเสธเพราะผิดกฎหมาย", "แก้นิดหน่อย", "เปลี่ยนสี"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "Fair Use",
+          scenario: "ต้องการใช้งานวิจัยคนอื่นอ้างอิงในวิทยานิพนธ์",
+          options: ["คัดลอก", "อ้างอิงและใส่เครดิต", "ไม่ต้องอ้าง", "ลอกทั้งหมด"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "ละเมิดทรัพย์สินทางปัญญา",
+          scenario: "พบเว็บไซต์ขายสินค้าปลอมของแบรนด์ดัง",
+          options: ["ซื้อเลย", "รายงานเจ้าของแบรนด์", "แชร์ให้เพื่อน", "สั่งซื้��"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "Creative Commons",
+          scenario: "พบงานศิลปะที่มี CC License แบบ BY-NC",
+          options: ["ใช้เชิงพาณิชย์", "ใช้ได้แต่ไม่เชิงพาณิชย์", "ใช้ฟรีหมด", "ขายต่อได้"],
+          correct: 1,
+          points: 10
+        }
+      ];
+      
+      let currentQ = 0;
+      let score = 0;
+      
+      function showIpScreen(screen) {
+        ['ipStartScreen', 'ipQuizScreen', 'ipFinalScreen'].forEach(s => {
+          const el = document.getElementById(s);
+          if (el) el.classList.add('hidden');
+        });
+        const target = document.getElementById(screen);
+        if (target) target.classList.remove('hidden');
+      }
+      
+      function loadQuestion() {
+        const q = questions[currentQ];
+        document.getElementById('ipCurrentQ').textContent = currentQ + 1;
+        document.getElementById('ipQuestion').textContent = q.question;
+        document.getElementById('ipScenario').textContent = q.scenario;
+        document.getElementById('ipScore').textContent = score;
+        
+        const container = document.getElementById('ipOptions');
+        container.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left p-4 rounded-xl bg-amber-900/30 border-2 border-amber-500/30 text-white hover:border-amber-400 hover:bg-amber-800/40 transition-all';
+          btn.innerHTML = `<span class="font-bold text-amber-400">${String.fromCharCode(65+i)}.</span> ${opt}`;
+          btn.addEventListener('click', () => checkAnswer(i, btn));
+          container.appendChild(btn);
+        });
+        
+        document.getElementById('ipResult').classList.add('hidden');
+        document.getElementById('ipNextBtn').classList.add('hidden');
+      }
+      
+      function checkAnswer(selected, btn) {
+        const q = questions[currentQ];
+        const allBtns = document.querySelectorAll('#ipOptions button');
+        allBtns.forEach(b => b.style.pointerEvents = 'none');
+        
+        const result = document.getElementById('ipResult');
+        if (selected === q.correct) {
+          btn.style.borderColor = '#10b981';
+          btn.style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+          score += q.points;
+          result.className = 'glass-card rounded-2xl p-8 border-4 border-green-500';
+          result.innerHTML = `<div class="text-6xl mb-4">✅</div><div class="text-2xl font-bold text-green-400">ถูกต้อง! +${q.points} คะแนน</div>`;
+        } else {
+          btn.style.borderColor = '#ef4444';
+          btn.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+          allBtns[q.correct].style.borderColor = '#10b981';
+          allBtns[q.correct].style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+          result.className = 'glass-card rounded-2xl p-8 border-4 border-red-500';
+          result.innerHTML = `<div class="text-6xl mb-4">❌</div><div class="text-2xl font-bold text-red-400">ไม่ถูกต้อง</div>`;
+        }
+        
+        result.classList.remove('hidden');
+        document.getElementById('ipScore').textContent = score;
+        document.getElementById('ipNextBtn').classList.remove('hidden');
+      }
+      
+      function showFinal() {
+        showIpScreen('ipFinalScreen');
+        document.getElementById('ipFinalScore').textContent = score;
+        const pct = (score / 100) * 100;
+        let msg, icon;
+        if (pct >= 80) { msg = 'ยอดเยี่ยม! คุณเข้าใจเร��่อง IP เป็นอย่างดี'; icon = '🏆'; }
+        else if (pct >= 60) { msg = 'ดีมาก! มีความรู้ที่ดี'; icon = '⭐'; }
+        else { msg = 'พอใช้ ควรศึกษา IP เพิ่มเติม'; icon = '📚'; }
+        document.getElementById('ipFinalMessage').textContent = msg;
+        document.getElementById('ipFinalIcon').textContent = icon;
+      }
+      
+      document.getElementById('ipStartBtn').addEventListener('click', () => {
+        showIpScreen('ipQuizScreen');
+        loadQuestion();
+      });
+      
+      document.getElementById('ipNextBtn').addEventListener('click', () => {
+        currentQ++;
+        if (currentQ < questions.length) {
+          loadQuestion();
+        } else {
+          showFinal();
+        }
+      });
+      
+      document.getElementById('ipRetryBtn').addEventListener('click', () => {
+        currentQ = 0;
+        score = 0;
+        showIpScreen('ipQuizScreen');
+        loadQuestion();
+      });
+      
+      document.querySelectorAll('#ipBackBtn, #ipBackToMenuBtn').forEach(btn => {
+        btn.addEventListener('click', showGameSelection);
+      });
+    }
+
+    // === GAME 5: LABOR LAW LIFE ===
+    document.getElementById('game5Btn').addEventListener('click', () => {
+      currentGame = 'labor';
+      const gameHTML = `
+        <div class="min-h-full labor-game" style="background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);">
+          
+          <div id="laborStartScreen" class="min-h-full flex items-center justify-center p-6">
+            <div class="max-w-4xl w-full text-center space-y-10 animate-fadeIn">
+              <div class="flex justify-center mb-8">
+                <div class="w-32 h-32 rounded-xl bg-gradient-to-br from-slate-500 to-gray-600 flex items-center justify-center shadow-2xl border-4 border-slate-400/50 animate-pulse">
+                  <span class="text-7xl">💼</span>
+                </div>
+              </div>
+              
+              <div>
+                <div class="inline-block mb-4">
+                  <span class="px-6 py-3 bg-slate-500/20 border-2 border-slate-400/50 text-slate-300 rounded-full text-sm font-bold uppercase tracking-wider">กฎหมายแรงงาน</span>
+                </div>
+                <h1 class="cyber-title text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-slate-300 to-gray-400 mb-6">
+                  LABOR LAW<br>LIFE
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-200 font-medium leading-relaxed max-w-2xl mx-auto">
+                  จำลองชีวิตการทำงานและพระราชบัญญัติคุ้มครองแรงงาน<br>
+                  เรียนรู้สิทธิและหน้าที่ของลูกจ้างและนายจ้าง
+                </p>
+              </div>
+              
+              <button id="laborStartBtn" class="w-full max-w-md mx-auto bg-gradient-to-r from-slate-500 to-gray-600 text-white cyber-title text-2xl font-bold py-6 px-10 rounded-xl shadow-2xl hover:scale-105 transition-all">
+                🚀 เริ่มเกม
+              </button>
+              
+              <button id="laborBackBtn" class="bg-gray-700 hover:bg-gray-800 text-white font-bold py-4 px-10 rounded-xl shadow-lg">
+                ← กลับเลือกเกม
+              </button>
+            </div>
+          </div>
+          
+          <div id="laborQuizScreen" class="hidden min-h-full p-6">
+            <div class="max-w-4xl mx-auto py-8">
+              <div class="flex items-center justify-between mb-8">
+                <div>
+                  <div class="text-slate-300 text-sm font-bold mb-1">สถานการณ์ที่</div>
+                  <div class="text-white text-3xl font-black cyber-title"><span id="laborCurrentQ">1</span>/8</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-slate-300 text-sm font-bold mb-1">คะแนน</div>
+                  <div class="text-slate-400 text-3xl font-black"><span id="laborScore">0</span></div>
+                </div>
+              </div>
+              
+              <div class="glass-card rounded-2xl p-8 mb-6 border-2 border-slate-500/50">
+                <div class="flex items-start gap-4 mb-6">
+                  <div class="text-5xl">💼</div>
+                  <div>
+                    <h3 id="laborQuestion" class="text-2xl font-bold text-white mb-4"></h3>
+                    <p id="laborScenario" class="text-slate-200 text-lg leading-relaxed"></p>
+                  </div>
+                </div>
+                <div id="laborOptions" class="space-y-4"></div>
+              </div>
+              
+              <div id="laborResult" class="hidden glass-card rounded-2xl p-8 border-4 mb-6"></div>
+              <button id="laborNextBtn" class="hidden w-full bg-gradient-to-r from-slate-500 to-gray-600 text-white cyber-title text-xl font-bold py-5 px-12 rounded-xl shadow-lg hover:scale-105 transition-all">
+                ➡️ สถานการณ์ถัดไป
+              </button>
+            </div>
+          </div>
+          
+          <div id="laborFinalScreen" class="hidden min-h-full flex items-center justify-center p-6">
+            <div class="max-w-3xl w-full text-center space-y-8 animate-fadeIn">
+              <div class="flex justify-center mb-6">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-br from-slate-500 to-gray-600 flex items-center justify-center shadow-2xl">
+                  <span id="laborFinalIcon" class="text-8xl">🎉</span>
+                </div>
+              </div>
+              
+              <h2 class="cyber-title text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-slate-300 to-gray-400">
+                ภารกิจสำเร็จ!
+              </h2>
+              
+              <div class="glass-card rounded-2xl p-8 border-2 border-slate-500/50">
+                <p class="text-2xl text-slate-200 mb-4">คะแนนรวม</p>
+                <div class="text-8xl font-black text-slate-400 mb-4"><span id="laborFinalScore">0</span></div>
+                <p id="laborFinalMessage" class="text-xl text-white font-bold"></p>
+              </div>
+              
+              <div class="flex flex-col sm:flex-row gap-4">
+                <button id="laborRetryBtn" class="flex-1 bg-gradient-to-r from-slate-500 to-gray-600 text-white cyber-title text-xl font-bold py-5 rounded-xl hover:scale-105 transition-all">
+                  🔄 เล่นใหม่
+                </button>
+                <button id="laborBackToMenuBtn" class="flex-1 bg-gray-700 hover:bg-gray-800 text-white cyber-title text-xl font-bold py-5 rounded-xl">
+                  🏠 กลับเลือกเกม
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      loadGame(gameHTML);
+      initLaborGame();
+    });
+    
+    function initLaborGame() {
+      const questions = [
+        {
+          question: "การทำงานล่วงเวลา",
+          scenario: "บริษัทบังคับให้��ำงานล่วงเวลาโดยไม่จ่ายเงินเพิ่ม",
+          options: ["ยอมรับ", "ขอค่าล่วงเวลา 1.5 เท่า", "ลาออก", "ทนไป"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "วันหยุดประจำปี",
+          scenario: "คุณทำงานครบ 1 ปี และต้องการลาพักร้อน",
+          options: ["ไม่มีสิทธิ์", "มีสิทธิ์ลาพักร้อนอย่างน้อย 6 วัน", "ต้อง��ออนุญาต", "ขึ้นอยู่นายจ้าง"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "การเลิกจ้าง",
+          scenario: "บริษัทเลิกจ้างคุณโดยไม่แจ้งล่วงหน้า",
+          options: ["ยอมรับ", "มีสิทธิ์ได้ค่าชดเชย", "ฟ้องเอง", "ไม่ทำอะไร"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "ความปลอดภัยในการทำงาน",
+          scenario: "นายจ้างไม่จัดหาอุปกรณ์ป้องกันความปลอดภัย",
+          options: ["ซื้อเอง", "แจ้งนายจ้างหรือรายงาน", "ไม่สนใจ", "ทำงานต่อ"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "ค่าจ้างขั้นต่ำ",
+          scenario: "บริษัทจ่ายเงินเดือนต่ำกว่าค่าจ้างขั้นต่ำ",
+          options: ["ยอมรับ", "ร้องเรียนกระทรวง���รงงาน", "ลาออก", "ไม่พูด"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "ลาป่วย",
+          scenario: "คุณป่วยและต้องการลาพัก",
+          options: ["ไม่ได้ลา", "มีสิทธิ์ลาป่วยได้", "ต้องมีใบรับรอง", "ขึ้นอยู่กับบริษัท"],
+          correct: 1,
+          points: 10
+        },
+        {
+          question: "การตั้งครรภ์",
+          scenario: "พนักงานหญิง���ั้งครรภ์ บริษัทขอให้ลาออก",
+          options: ["ต้องลาออก", "ผิดกฎหมาย มีสิทธิ์ทำงานต่อ", "ตกลงกัน", "ยอมรับ"],
+          correct: 1,
+          points: 15
+        },
+        {
+          question: "สวัสดิการ",
+          scenario: "บริษัท��ม่จ่ายเงินประกันสังคม",
+          options: ["ไม่เป็นไร", "ร้องเรียนสำนักงานประกันสังคม", "ไม่สนใจ", "จ่ายเอง"],
+          correct: 1,
+          points: 10
+        }
+      ];
+      
+      let currentQ = 0;
+      let score = 0;
+      
+      function showLaborScreen(screen) {
+        ['laborStartScreen', 'laborQuizScreen', 'laborFinalScreen'].forEach(s => {
+          const el = document.getElementById(s);
+          if (el) el.classList.add('hidden');
+        });
+        const target = document.getElementById(screen);
+        if (target) target.classList.remove('hidden');
+      }
+      
+      function loadQuestion() {
+        const q = questions[currentQ];
+        document.getElementById('laborCurrentQ').textContent = currentQ + 1;
+        document.getElementById('laborQuestion').textContent = q.question;
+        document.getElementById('laborScenario').textContent = q.scenario;
+        document.getElementById('laborScore').textContent = score;
+        
+        const container = document.getElementById('laborOptions');
+        container.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left p-4 rounded-xl bg-slate-800/50 border-2 border-slate-500/30 text-white hover:border-slate-400 hover:bg-slate-700/50 transition-all';
+          btn.innerHTML = `<span class="font-bold text-slate-400">${String.fromCharCode(65+i)}.</span> ${opt}`;
+          btn.addEventListener('click', () => checkAnswer(i, btn));
+          container.appendChild(btn);
+        });
+        
+        document.getElementById('laborResult').classList.add('hidden');
+        document.getElementById('laborNextBtn').classList.add('hidden');
+      }
+      
+      function checkAnswer(selected, btn) {
+        const q = questions[currentQ];
+        const allBtns = document.querySelectorAll('#laborOptions button');
+        allBtns.forEach(b => b.style.pointerEvents = 'none');
+        
+        const result = document.getElementById('laborResult');
+        if (selected === q.correct) {
+          btn.style.borderColor = '#10b981';
+          btn.style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+          score += q.points;
+          result.className = 'glass-card rounded-2xl p-8 border-4 border-green-500';
+          result.innerHTML = `<div class="text-6xl mb-4">✅</div><div class="text-2xl font-bold text-green-400">ถูกต้อง! +${q.points} คะแนน</div>`;
+        } else {
+          btn.style.borderColor = '#ef4444';
+          btn.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+          allBtns[q.correct].style.borderColor = '#10b981';
+          allBtns[q.correct].style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+          result.className = 'glass-card rounded-2xl p-8 border-4 border-red-500';
+          result.innerHTML = `<div class="text-6xl mb-4">❌</div><div class="text-2xl font-bold text-red-400">ไม่ถูกต้อง</div>`;
+        }
+        
+        result.classList.remove('hidden');
+        document.getElementById('laborScore').textContent = score;
+        document.getElementById('laborNextBtn').classList.remove('hidden');
+      }
+      
+      function showFinal() {
+        showLaborScreen('laborFinalScreen');
+        document.getElementById('laborFinalScore').textContent = score;
+        const pct = (score / 100) * 100;
+        let msg, icon;
+        if (pct >= 80) { msg = 'ยอดเยี่ยม! คุณเข้าใจกฎหมายแรงงานเป็นอย่างดี'; icon = '🏆'; }
+        else if (pct >= 60) { msg = 'ดีมาก! มีความรู้พื้นฐานดี'; icon = '⭐'; }
+        else { msg = 'พอใช้ ควรศึกษากฎหมายแรงงานเพิ่ม'; icon = '📚'; }
+        document.getElementById('laborFinalMessage').textContent = msg;
+        document.getElementById('laborFinalIcon').textContent = icon;
+      }
+      
+      document.getElementById('laborStartBtn').addEventListener('click', () => {
+        showLaborScreen('laborQuizScreen');
+        loadQuestion();
+      });
+      
+      document.getElementById('laborNextBtn').addEventListener('click', () => {
+        currentQ++;
+        if (currentQ < questions.length) {
+          loadQuestion();
+        } else {
+          showFinal();
+        }
+      });
+      
+      document.getElementById('laborRetryBtn').addEventListener('click', () => {
+        currentQ = 0;
+        score = 0;
+        showLaborScreen('laborQuizScreen');
+        loadQuestion();
+      });
+      
+      document.querySelectorAll('#laborBackBtn, #laborBackToMenuBtn').forEach(btn => {
+        btn.addEventListener('click', showGameSelection);
+      });
+    }
+    
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c57be86a608893b',t:'MTc2OTY3OTM3Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
